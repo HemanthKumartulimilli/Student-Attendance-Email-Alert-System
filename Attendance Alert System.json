@@ -1,0 +1,163 @@
+{
+  "name": "Attendance Alert System",
+  "nodes": [
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1QoQszut2bydEsCRmpOSR6_C8ywwevYYBKXGE_hGP1h0",
+          "mode": "list",
+          "cachedResultName": "Student Attendance",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1QoQszut2bydEsCRmpOSR6_C8ywwevYYBKXGE_hGP1h0/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1QoQszut2bydEsCRmpOSR6_C8ywwevYYBKXGE_hGP1h0/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        208,
+        0
+      ],
+      "id": "ffc799a7-1876-4eb3-b056-2c40180c2d52",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "8djVUw4rPoNjWkPS",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "697f0524-c264-4a4a-977d-8dcba73b0241",
+              "leftValue": "={{$json.Attendance}}",
+              "rightValue": 75,
+              "operator": {
+                "type": "number",
+                "operation": "lt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": "={{ true }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        416,
+        0
+      ],
+      "id": "383d6bfb-2bcc-4a56-ab83-f1b97bb58baa",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{$json.Email}}",
+        "subject": "Attendance Warning",
+        "message": "=Dear {{$json.Name}},\n\nYour current attendance is {{$json.Attendance}}%.\n\nPlease improve your attendance to maintain the minimum attendance requirement of 75%.\n\nRegards,\nAcademic Office",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        624,
+        -96
+      ],
+      "id": "c251042e-5ddb-4fa1-a14e-3bd466e14fbe",
+      "name": "Send a message",
+      "webhookId": "a3ce82a0-fa29-45e5-a701-62237afc6b6c",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "EQSsLiE2TPxQI0w6",
+          "name": "Gmail OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 9
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        16
+      ],
+      "id": "0daa8b7b-e4e7-4451-838c-34f1ee524768",
+      "name": "Schedule Trigger"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "b81fb759-29af-40a6-bdf9-4e1f094ecb72",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "1e76956b8a951d823e7f5f661678f21e0446dcd4de2ffee1f9974ff4c4b7e18e"
+  },
+  "nodeGroups": [],
+  "id": "DKFeYOwAWqJa2HM0",
+  "tags": []
+}
