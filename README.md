@@ -36,4 +36,4 @@ The system reduces manual effort in tracking attendance and ensures timely commu
 
 ## Author
 
-Your Name
+Hemanth Kumar Tulimilli
